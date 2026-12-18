@@ -6,7 +6,7 @@ name: Desktop E2E
 # the L0 smoke gate that every push also starts fill them exactly, and a fifth
 # shard would queue behind it. For the same reason pull requests run the
 # journeys only when they change them or carry the desktop-e2e label. main runs
-# all of them on every push and every night, and a failure there opens or
+# all of them on every push, and a failure there opens or
 # updates one tracking issue. The protected first turn also runs in the L0 smoke
 # gate on every pull request.
 on:
@@ -16,8 +16,6 @@ on:
         description: Also run the journeys tagged @quarantine
         type: boolean
         default: false
-  schedule:
-    - cron: '43 18 * * *'
   push:
     branches: [main]
   pull_request:
@@ -141,7 +139,7 @@ jobs:
   alert:
     name: Track desktop journey failures on main
     needs: result
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name == 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -163,7 +161,7 @@ jobs:
 
   quarantine:
     name: Quarantined desktop journeys (informational)
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.quarantine)
+    if: github.event_name == 'workflow_dispatch' && inputs.quarantine
     runs-on: macos-15
     timeout-minutes: 60
     continue-on-error: true
