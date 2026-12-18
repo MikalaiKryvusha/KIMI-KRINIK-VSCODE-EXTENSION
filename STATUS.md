@@ -35,6 +35,9 @@
 
 ## Where to continue next session
 
+- 2026-12-18 · CI handover · b01352d0b removed daily schedules from .github/workflows/desktop-e2e.yml and .github/workflows/layered-qa.yml. Manual and PR triggers remain, Desktop E2E also runs on main pushes. Repository Ignore was cleared. Check pending push results with gh run list --branch main before investigating further. No change to product issues.
+- KNOWLEDGE: GitHub reported macOS ARM64 capacity limits for Layered QA #21 and Desktop E2E #26. Check job annotations for runner allocation failures before debugging tests (STATUS.md). On Windows run extension Vitest with NODE_ENV=test. Inherited production mode disables React.act (143 failures). Test mode passed 685 with 1 skipped.
+
 1. Idea 04 is DONE as `ideas/04_DONE_pointer_cursor_for_chat_controls.md`; issue #35 is closed with its verified commit.
 2. GitHub `v1.0.0` and Marketplace 1.0.0 are published and verified with build 62 and the owner-approved pink robot. Future-version work: polish the packaged short description and Marketplace README around major user capabilities, then publish a new version rather than replacing 1.0.0. Keep the major-capability EN/RU/ZH GitHub release notes and `HOUSE_RULES.md` R10 as the public-documentation baseline.
 3. Accumulated-main acceptance and open issues continue as future-version work; the 123 legacy remote tags remain untouched.
